@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- PoiHouseRepair 配置：修改后重启游戏 / 服务器生效 -->
+<settings>
+    <!-- 快捷键开关；Hotkey 填 Unity KeyCode 名称，如 F8、F9、K -->
+    <property name="HotkeyEnabled" value="true" />
+    <property name="Hotkey" value="F8" />
+    <!-- 保护商人区：true 时不能选择/修复商人房 -->
+    <property name="ProtectTraderArea" value="true" />
+    <!-- 修复时恢复原版油漆 -->
+    <property name="RestorePaint" value="true" />
+    <!-- 保护玩家放置的储物箱/工作台等：不覆盖 -->
+    <property name="ProtectPlayerTileEntities" value="true" />
+    <!-- 选择房屋的最大距离（格） -->
+    <property name="MaxSelectDistance" value="48" />
+    <!-- 每帧扫描格数，越大修得越快、越吃性能 -->
+    <property name="CellsPerFrame" value="4000" />
+</settings>

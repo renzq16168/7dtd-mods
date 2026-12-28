@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xml>
+    <Name value="PoiHouseRepair" />
+    <DisplayName value="System House Repair 系统房修复" />
+    <Version value="1.0.0" />
+    <Description value="Select a system house (POI) in game and restore it to its original state. For 7 Days to Die V3.5 b16. 选择系统房，一键修复破损。" />
+    <Author value="Muse" />
+    <Website value="" />
+</xml>
