@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- SummonBloodMoon 配置：修改后重启游戏 / 服务器生效 -->
+<settings>
+    <!-- /bloodmoon now 时把时间直接跳到黄昏，尸潮立刻开始；false = 只定为今晚 -->
+    <property name="JumpToDuskOnSummon" value="true" />
+    <!-- 召唤结束后恢复原本排定的下一个血月日，不打乱正常节奏 -->
+    <property name="KeepOriginalSchedule" value="true" />
+    <!-- 召唤 / 结束时是否通知所有玩家 -->
+    <property name="BroadcastMessage" value="true" />
+    <!-- 快捷键开关；Hotkey 填 Unity KeyCode 名称，如 F10、F8、K -->
+    <property name="HotkeyEnabled" value="true" />
+    <property name="Hotkey" value="F10" />
+</settings>

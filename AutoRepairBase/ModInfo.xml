@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xml>
+    <Name value="AutoRepairBase" />
+    <DisplayName value="Auto Repair Base 自动修复建筑" />
+    <Version value="1.0.0" />
+    <Description value="Automatically repairs damaged blocks inside player land claim areas. For 7 Days to Die V3.5 b16. 自动修复玩家领地内建筑的破损方块。" />
+    <Author value="Muse" />
+    <Website value="" />
+</xml>

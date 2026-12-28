@@ -1,0 +1,66 @@
+============================================================
+  自动修复建筑 (AutoRepairBase) v1.0.0
+  适配版本：7 Days to Die V3.5 b16
+============================================================
+
+【它做什么】
+每隔一段时间（默认 20 秒）自动扫描所有玩家领地石（Land Claim）
+覆盖的区域，把里面受损的方块恢复一部分耐久（默认每轮恢复最大
+耐久的 25%，约 4 轮完全修好）。血月后不用再一格一格敲锤子了。
+
+修复范围 = 领地范围（跟随游戏设置的 LandClaimSize，默认 41x41），
+高度为领地石下方 20 格到上方 60 格（可在配置里改）。
+所以请把领地石放在基地里，并确保基地在领地范围内。
+
+【安装】
+1. 本模组包含 C# DLL，必须关闭 EAC 启动游戏，否则 DLL 不会加载。
+2. 把 AutoRepairBase 整个文件夹放进游戏目录 Mods 下：
+     <游戏目录>\Mods\AutoRepairBase\ModInfo.xml
+     <游戏目录>\Mods\AutoRepairBase\AutoRepairBase.dll
+     <游戏目录>\Mods\AutoRepairBase\Config\settings.xml
+3. 联机 / 专用服务器：只需要装在服务器（或房主）一端。修复在
+   服务器端计算，方块变更通过原版机制同步给所有玩家，普通玩家
+   不需要安装。房主开服时同样要关 EAC。
+
+【游戏内指令】
+聊天框输入（Enter 打开聊天框）：
+  /autorepair status    查看状态（也可写 /自动修复）
+  /autorepair on        开启并立即修一轮（管理员 / 单机房主）
+  /autorepair off       关闭（管理员 / 单机房主，重启后恢复配置）
+  /autorepair now       立即修复一轮（管理员 / 单机房主）
+控制台（F1）：
+  autorepair status | on | off | now
+
+【配置 Config/settings.xml】修改后重启游戏 / 服务器生效
+  Enabled                 总开关（默认 true）
+  IntervalSeconds         每轮间隔秒数（默认 20）
+  RepairPercentPerPass    每轮恢复最大耐久百分比（默认 25，100=一轮修满）
+  FullRepair              true = 每轮完全修复（默认 false）
+  HeightBelowClaim        扫描领地石下方格数（默认 20，地下基地调大）
+  HeightAboveClaim        扫描领地石上方格数（默认 60，高塔调大）
+  OnlyWhenOwnerOnline     true = 领地主在线才修（默认 false）
+  RepairTileEntityBlocks  是否修门/陷阱/工作台/箱子等（默认 true，只改耐久不动内容）
+  LogRepairs              是否在日志记录每轮修复数（默认 true）
+  FrameTimeBudgetMs       每帧扫描预算毫秒（默认 4，防卡顿）
+  MaxBlocksPerPacket      每批同步方块数（默认 300）
+
+【规则与边界】
+- 只恢复「还存在但受损」的方块耐久；已经被打没、或被打降级成
+  更低等级的方块不会凭空补回（不知道原来是什么）。
+- 不碰地形块、领地石本身、床 / 睡袋。
+- 不重置宝箱内容、不解锁、不刷怪，只改方块 damage 值，
+  涂装和朝向保持不变。
+- 只处理已加载区块；离基地太远、区块未加载时不会修，走近后
+  下一轮自动补上。
+- 扫描分帧进行，大基地也不会卡顿。
+
+【常见问题】
+Q：进游戏没生效？
+A：确认关了 EAC；确认目录层级是 Mods\AutoRepairBase\ModInfo.xml
+   （不能多套一层）；在日志里搜 [AutoRepairBase] 应有 loaded 一行；
+   确认基地在领地石范围内，且方块确实受损（damage > 0）。
+Q：修得太慢 / 太快？
+A：改 IntervalSeconds 和 RepairPercentPerPass；想瞬间修满就把
+   FullRepair 改成 true。
+Q：地下基地 / 高塔没修到？
+A：调大 HeightBelowClaim / HeightAboveClaim。

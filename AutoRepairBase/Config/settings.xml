@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- AutoRepairBase 配置：修改后重启游戏 / 服务器生效 -->
+<settings>
+    <!-- 总开关 -->
+    <property name="Enabled" value="true" />
+    <!-- 每轮修复的间隔秒数（从一轮开始算起） -->
+    <property name="IntervalSeconds" value="20" />
+    <!-- 每轮恢复方块最大耐久的百分比；100 = 一轮完全修好 -->
+    <property name="RepairPercentPerPass" value="25" />
+    <!-- true = 每轮完全修复（忽略上面的百分比） -->
+    <property name="FullRepair" value="false" />
+    <!-- 扫描高度：领地石下方 / 上方多少格 -->
+    <property name="HeightBelowClaim" value="20" />
+    <property name="HeightAboveClaim" value="60" />
+    <!-- true = 只有领地主在线时才修复他的领地 -->
+    <property name="OnlyWhenOwnerOnline" value="false" />
+    <!-- 是否修复门 / 陷阱 / 工作台 / 箱子等带方块实体的方块（只改耐久，不动内容） -->
+    <property name="RepairTileEntityBlocks" value="true" />
+    <!-- 是否在日志里记录每轮修复数量 -->
+    <property name="LogRepairs" value="true" />
+    <!-- 每帧扫描时间预算（毫秒），越大扫得越快、单帧占用略高 -->
+    <property name="FrameTimeBudgetMs" value="4" />
+    <!-- 每批同步给客户端的方块数 -->
+    <property name="MaxBlocksPerPacket" value="300" />
+</settings>
